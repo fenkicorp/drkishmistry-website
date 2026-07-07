@@ -1,0 +1,72 @@
+---
+layout: base.njk
+title: null
+description: "A collection of dental case studies by Dr Kishan Mistry — the successes and the learning curve."
+---
+{% set successes = [] %}
+{% set learning = [] %}
+{% for case in collections.case %}
+  {% if case.data.group == "learning" %}
+    {% set learning = (learning.push(case), learning) %}
+  {% else %}
+    {% set successes = (successes.push(case), successes) %}
+  {% endif %}
+{% endfor %}
+{% set categories = ["Composite", "Emax Veneers", "Composite Veneers", "Emax Crowns", "Porcelain", "Ortho"] %}
+
+<section class="hero wrap">
+  <div>
+    <h1>Kishan Mistry</h1>
+    <p class="hero__eyebrow">A collection of different cases</p>
+  </div>
+  <div class="hero__photo">
+    <img src="/images/profile.webp" alt="Dr Kishan Mistry" loading="eager">
+  </div>
+</section>
+
+<section class="portfolio-section wrap" id="portfolio">
+  <div class="portfolio-section__head">
+    <div>
+      <h2>Portfolio</h2>
+      <p class="portfolio-section__label">The Filtered Portfolio &mdash; The successes</p>
+    </div>
+    <ul class="filter-tabs" id="filter-tabs">
+      <li><button type="button" class="is-active" data-filter="all">All</button></li>
+      {% for cat in categories %}
+      <li><button type="button" data-filter="{{ cat }}">{{ cat }}</button></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="case-grid" id="success-grid">
+    {% for case in successes %}
+    <a class="case-card" href="{{ case.url }}" data-category="{{ case.data.category or '' }}">
+      <div class="case-card__thumb">
+        <img src="/images/cases/{{ case.data.slug }}/cover.webp" alt="{{ case.data.title }}" loading="lazy">
+      </div>
+      <div class="case-card__title">{{ case.data.title }}</div>
+      {% if case.data.category %}<div class="case-card__meta">{{ case.data.category }}</div>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="portfolio-section wrap">
+  <div class="portfolio-section__head">
+    <div>
+      <p class="portfolio-section__label">The Unfiltered Portfolio &mdash; The learning curve</p>
+    </div>
+  </div>
+  <div class="case-grid">
+    {% for case in learning %}
+    <a class="case-card" href="{{ case.url }}">
+      <div class="case-card__thumb">
+        <img src="/images/cases/{{ case.data.slug }}/cover.webp" alt="{{ case.data.title }}" loading="lazy">
+      </div>
+      <div class="case-card__title">{{ case.data.title }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<script src="/js/filter.js"></script>

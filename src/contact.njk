@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: Contact
+description: "Get in touch with Dr Kishan Mistry."
+---
+<section class="page wrap">
+  <h1>Contact</h1>
+
+  <div class="todo">
+    <strong>TODO:</strong> replace the placeholders below with your real practice details &mdash;
+    address, phone number, and email. The form already works (via Netlify Forms) once this site is
+    deployed on Netlify &mdash; submissions will arrive in your Netlify dashboard / forwarded email,
+    no extra service or subscription needed.
+  </div>
+
+  <p class="lede">Reach out with questions or to book a consultation.</p>
+
+  <div class="contact-methods">
+    <span>[Practice address placeholder]</span>
+    <span>[Phone number placeholder]</span>
+    <span>[Email placeholder]</span>
+  </div>
+
+  <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="sr-only">
+      <label>Don&rsquo;t fill this out if you're human: <input name="bot-field"></label>
+    </p>
+
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" required>
+    </div>
+    <div class="field">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" required>
+    </div>
+    <div class="field">
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>

@@ -1,0 +1,5 @@
+{
+  "layout": "case.njk",
+  "permalink": "/{{ slug }}/index.html",
+  "tags": ["case"]
+}

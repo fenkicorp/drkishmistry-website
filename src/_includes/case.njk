@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+<section class="case-hero wrap">
+  <a class="case-hero__back" href="/">&larr; Back to portfolio</a>
+  <div class="badge-row">
+    <span class="badge{% if group == 'learning' %} badge--learning{% endif %}">
+      {% if group == 'learning' %}Learning curve{% else %}Success{% endif %}
+    </span>
+    {% if category %}<span class="badge">{{ category }}</span>{% endif %}
+    {% if time %}<span class="badge">Time: {{ time }}</span>{% endif %}
+  </div>
+  <h1>{{ title }}</h1>
+</section>
+
+{% if image %}
+<div class="wrap">
+  <div class="case-cover">
+    <img src="/images/cases/{{ slug }}/cover.webp" alt="{{ title }}" loading="lazy">
+  </div>
+</div>
+{% endif %}
+
+<div class="wrap case-body">
+  {% if time %}
+  {{ content | safe }}
+  {% else %}
+  <div class="todo">
+    <strong>TODO:</strong> this case doesn't have a write-up yet on the original site &mdash; just the photo above.
+    Add a Situation / Objective / Action / Reflection summary here, or leave it as a photo-only case.
+  </div>
+  {% endif %}
+</div>
