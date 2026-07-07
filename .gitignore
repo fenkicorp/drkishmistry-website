@@ -2,3 +2,6 @@ node_modules/
 _site/
 .cache/
 .claude/scheduled_tasks.lock
+
+# Local Netlify folder
+.netlify
