@@ -343,6 +343,42 @@ a { color: inherit; }
   max-width: 60ch;
 }
 
+.course-group {
+  margin-top: 1.75rem;
+}
+
+.course-group h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.course-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.course-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.course-list li:first-child {
+  border-top: none;
+}
+
+.course-list .course-date {
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
 .todo {
   border: 1px dashed #c9825a;
   background: #fdf3ec;
